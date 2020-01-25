@@ -1,4 +1,3 @@
-# Profiles
 ## What are profiles?
 Profiles allow you to organise mods to allow you to switch between multiple servers with multiple friends.
 
