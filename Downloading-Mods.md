@@ -1,4 +1,3 @@
-# Downloading mods
 Mods are downloaded via the **Online** tab once you've selected a profile.
 
 All mods, and their information, are downloaded from [Thunderstore](https://thunderstore.io).
