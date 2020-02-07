@@ -1,4 +1,4 @@
-### This page relates to silent errors.
+### This page relates to silent errors that occur when the game fails to launch.
 There are a few things that could cause the game to not launch.
 
 Follow the steps below to double-check that everything is fine.
