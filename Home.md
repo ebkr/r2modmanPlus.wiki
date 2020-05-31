@@ -11,7 +11,7 @@ https://github.com/ebkr/r2modmanPlus/wiki/Modpacks
 ### Common errors and resolutions:
 [Installation Aborted](https://github.com/ebkr/r2modmanPlus/wiki/Error:-Installation-Aborted)
 
-[Game won't start](https://github.com/ebkr/r2modmanPlus/wiki/Error:-Game-won't-start)
+[Game won't start, or starting in vanilla](https://github.com/ebkr/r2modmanPlus/wiki/Error:-Game-won't-start,-or-starting-in-vanilla)
 
 [Failed to start steam: Unlink](https://github.com/ebkr/r2modmanPlus/wiki/Error:-Failed-to-start-Steam---unlink)
 
