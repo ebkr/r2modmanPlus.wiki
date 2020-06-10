@@ -18,4 +18,5 @@ Follow the steps below to double-check that everything is fine.
 
 1. Make sure you're starting the game through the manager's **Start modded** button in the top left of the main screen.
 2. Symlink error? [Try deleting the config](https://github.com/ebkr/r2modmanPlus/wiki/Clearing-the-Config), and if that doesn't work, [try using legacy mode](https://github.com/ebkr/r2modmanPlus/wiki/Error:-Failed-to-produce-a-symlink-between-profile-and-RoR2).
-3. Still nothing? It's likely that an antivirus is causing some problems. I'd recommend adding an exception for r2modman.
+3. Try running the manager as admin.
+4. Still nothing? It's likely that an antivirus is causing some problems. I'd recommend adding an exception for r2modman.
