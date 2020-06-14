@@ -13,4 +13,4 @@ If there's a problem, or a different solution that can be better implemented, I'
 ### My pull request wasn't accepted
 I'll try to give you a reason as to why it's not accepted, especially if it goes in a direction I'd dislike for the manager. Don't feel discouraged, instead, I'd recommend following the [I want/dislike a feature!](https://github.com/ebkr/r2modmanPlus/wiki/I-want-dislike-a-feature!) guide.
 
-If something has been declined, please be polite, the manager has a balanced between user control and simplicity for newcomers.
+If something has been declined, please be polite, the manager tries to have a balance between user control and simplicity for newcomers.
