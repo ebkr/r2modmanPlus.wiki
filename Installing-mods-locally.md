@@ -26,6 +26,7 @@ This manifest specification can potentially change, as the specification is a wo
 
 
 ### What does a ManifestV2 look like?
+A manifest in a V2 format is extremely similar to your existing `manifest.json` file. All information within your existing manifest exists in V2, however will have a different key.
 
 An example `manifest.json` V2 file looks like this:
 ```json
