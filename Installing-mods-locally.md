@@ -55,5 +55,10 @@ An example `manifest.json` V2 file looks like this:
 
 Remember that this is an example. You **MUST** edit this file to match your own mod.
 
+### Where does it go?
+You'd simply replace your regular `manifest.json` with this new one. The file name and location within the zip are identical.
+
+If you're still confused, feel free to contact me in the Thunderstore modding discord server @Ebkr#3660.
+
 ### Note
 This is to provide a managed installation for the mod via r2modman. It is not a convenient solution for testing your own mods. For testing your own mods, I'd recommend producing a symlink from the plugins folder to your output DLL.
