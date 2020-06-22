@@ -1,5 +1,3 @@
-# Installing mods locally
-
 ## Users
 
 As a user, you may want to install mods locally due to:
