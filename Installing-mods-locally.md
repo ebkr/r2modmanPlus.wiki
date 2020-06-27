@@ -5,7 +5,9 @@ As a user, you may want to install mods locally due to:
 - The mod not being on Thunderstore.
 - You can't connect to Thunderstore.
 
-To install a mod locally, select your profile, and locate the "Install local mod" option in the settings as shown in the image below:
+To install a mod locally, you have two options:
+- Select your profile and "drag and drop" the zip file into your installed list.
+- Select your profile and locate the "Install local mod" option in the settings as shown in the image below:
 
 
 ![install](https://i.imgur.com/EBbQOwP.png)
