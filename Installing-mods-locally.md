@@ -8,7 +8,7 @@ As a user, you may want to install mods locally due to:
 To install a mod locally, select your profile, and locate the "Install local mod" option in the settings as shown in the image below:
 
 
-![install](https://i.imgur.com/cx0CTfY.png)
+![install](https://i.imgur.com/EBbQOwP.png)
 
 ## Developers
 
