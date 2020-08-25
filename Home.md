@@ -17,7 +17,7 @@ https://github.com/ebkr/r2modmanPlus/wiki/Modpacks
 
 [Failed to produce a symlink](https://github.com/ebkr/r2modmanPlus/wiki/Error:-Failed-to-produce-a-symlink-between-profile-and-RoR2)
 
-[join property of null](https://github.com/ebkr/r2modmanPlus/wiki/Clearing-the-config)
+[property 'join' of null](https://github.com/ebkr/r2modmanPlus/wiki/Clearing-the-config)
 
 ### Other
 [Contributing](https://github.com/ebkr/r2modmanPlus/wiki/Contributing)
