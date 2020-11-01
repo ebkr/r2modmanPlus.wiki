@@ -1,4 +1,3 @@
-# Why aren't my mods working?
 Please run through these steps in order.
 
 ## Prerequisites
