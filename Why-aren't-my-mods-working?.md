@@ -20,9 +20,5 @@ Launching the game through Steam should by default provide an unmodded experienc
 6. Start modded
 7. Toggle the download cache (enable it)
 
-## Linking errors
-1. Settings -> Toggle install mode (Set to legacy)
-2. Try starting modded.
-
 ## Anything else?
 Ask in the #tech-support channel in the [Thunderstore modding discord](https://discord.gg/5MbXZvd).
