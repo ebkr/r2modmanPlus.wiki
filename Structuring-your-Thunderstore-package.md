@@ -58,6 +58,8 @@ files/
     plugin.dll
     textures/
       texture.png
+  patchers/
+    patcher.dll
 ```
 will extract to the following:
 ```
@@ -67,4 +69,7 @@ BepInEx/
       plugin.dll
       textures/
         texture.png
+  patchers/
+    <Author-ModName>/
+      patcher.dll
 ```
