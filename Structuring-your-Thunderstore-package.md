@@ -39,6 +39,13 @@ In order to keep the structure of your package when installing mods you'll need 
 
 If you have a folder in your package that is called `plugins` then the contents of the `plugins` folder will resolve to: `/BepInEx/plugins/<Author-ModName>/` directly.
 
+The supported folder overrides are:
+- plugins
+- patchers
+- core
+- monomod
+- config
+
 An example can be seen below:
 
 **_MyPackage.zip_**
