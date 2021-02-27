@@ -45,6 +45,8 @@ The supported folder overrides are:
 - core
 - monomod
 - config
+- SlimVML
+  - Specifically for Valheim mods using SlimVML rather than BepInEx.
 
 An example can be seen below:
 
