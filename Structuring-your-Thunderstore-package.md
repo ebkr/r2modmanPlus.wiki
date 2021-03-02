@@ -3,7 +3,7 @@
  - An icon.png
  - A manifest.json
 
-# I only have one DLL file alongside the required files
+# I only have one DLL file alongside the required files (and it can go in plugins)
 You can structure your package however you'd like, have fun!
 
 # I have multiple files alongside the required files
