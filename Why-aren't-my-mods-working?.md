@@ -20,5 +20,9 @@ Launching the game through Steam should by default provide an unmodded experienc
 6. Start modded
 7. Toggle the download cache (enable it)
 
+## Run as admin
+some windows users don't have full access to execute in some folders. if you run as administrator it usually resolves the issue.
+1. right click mod manager exe and run as administrator
+
 ## Anything else?
 Ask in the #tech-support channel in the [Thunderstore modding discord](https://discord.gg/5MbXZvd).
