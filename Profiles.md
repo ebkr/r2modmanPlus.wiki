@@ -13,7 +13,7 @@ On the profile selection screen, click the **Import profile** button. An exporte
 
 You'll be prompted to select a name. The default name will be the name of the profile that was exported.
 
-Once your profile has imported, you'll be able to select the new profile, and load in will all the mods downloaded.
+Once your profile has imported, you'll be able to select the new profile, and load in with all the mods downloaded.
 
 
 
