@@ -14,11 +14,12 @@ Launching the game through Steam should by default provide an unmodded experienc
 ## Corrupted BepInEx installation
 1. Settings -> Toggle download cache (disable it)
 2. Settings -> Export profile as code
-3. Settings -> Change profile
-4. Import -> From code
-5. Select new profile
-6. Start modded
-7. Toggle the download cache (enable it)
+3. _**If you don't get an export code, this is a definite sign that it's a bad BepInEx install. You can skip straight to step 8 after re-downloading BepInEx from the Online section.**_
+4. Settings -> Change profile
+5. Import -> From code
+6. Select new profile
+7. Start modded
+8. Toggle the download cache (enable it)
 
 ## Run as admin
 some windows users don't have full access to execute in some folders. if you run as administrator it usually resolves the issue.
