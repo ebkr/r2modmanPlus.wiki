@@ -12,7 +12,7 @@ To install a mod locally, you have just need to select your profile and locate t
 
 ## Developers
 
-There are several ways that the manager can use to work out the necessary information from your file.
+There are several ways that the manager can work out the necessary information for your import.
 
 Please ensure that the author name is correct in all cases as these are used to resolve your import to any potential future TS uploads. If a release version is higher than the imported version, then all users will be prompted that an update is available.
 
