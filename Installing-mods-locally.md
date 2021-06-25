@@ -5,32 +5,38 @@ As a user, you may want to install mods locally due to:
 - The mod not being on Thunderstore.
 - You can't connect to Thunderstore.
 
-To install a mod locally, you have two options:
-- Select your profile and "drag and drop" the zip file into your installed list.
-- Select your profile and locate the "Install local mod" option in the settings as shown in the image below:
+To install a mod locally, you have just need to select your profile and locate the "Install local mod" option in the settings as shown in the image below:
 
 
 ![install](https://i.imgur.com/EBbQOwP.png)
 
 ## Developers
 
-You may wish to provide users with beta releases of your mods prior to releasing on Thunderstore.
-This can be a valuable way to receive feedback and bug fixes prior to a major release.
+There are several ways that the manager can use to work out the necessary information from your file.
 
-Due to the amount of users who use r2modman, you may have received a request to provide a ManifestV2 zip. This is extremely easy to do, and if done correctly, it will even prompt an update to the Thunderstore release once uploaded, providing that the release number is higher than the locally installed one.
+Please ensure that the author name is correct in all cases as these are used to resolve your import to any potential future TS uploads. If a release version is higher than the imported version, then all users will be prompted that an update is available.
 
-Providing a ManifestV2 version can also simplify the installation process, and prevent the need for written instructions.
+### File names
+The easiest option is to distribute your DLL or zip using a specific naming convention. This is either: `Author-ModName-Version`, `ModName-Version`, or `ModName`. All of these can be replace hyphens with underscores if preferred: `Author_ModName_Version`, `ModName_Version`, or `ModName`.
 
-### What is a ManifestV2?
-A ManifestV2 is a work-in-progress manifest specification for future Thunderstore uploads, which also conveniently provides extra information that r2modman requires to link it to a Thunderstore mod when possible.
+This is great for a quick solution to get your mod imported, however lacks information such as dependencies, descriptions, and an icon.
 
-This manifest specification can potentially change, as the specification is a work-in-progress.
+### Manifest V1 (Thunderstore)
+Another alternative is to use a `manifest.json` in the root of your zip. The spec matches the current V1 implementation of Thunderstore's format. This allows you to include dependencies and a description.
 
+See the latest specifications for the manifest here: https://thunderstore.io/package/create/
 
-### What does a ManifestV2 look like?
-A manifest in a V2 format is extremely similar to your existing `manifest.json` file. All information within your existing manifest exists in V2, however will have a different key.
+Note that there is no way to determine the author field, so the **FILE NAMES** section above applies partially here too.
 
-An example `manifest.json` V2 file looks like this:
+### Manifest V1 (Thunderstore) + author field
+Improving upon the V1 specification, if you add an `"author": "AuthorName"` field to your manifest.json file, you can ignore the **FILE NAMES** naming conventions entirely as all information is stored within the manifest.
+
+_**This is currently the recommended approach for distributing early access builds**_
+
+### Manifest V2 (r2modman only, deprecated, still working)
+Similar to the manifest V1, this specification was originally intended to be Thunderstore's successor to manifest V1, however this was a long time ago and the required information has changed since it was first proposed. This has moved this import method into a deprecated state.
+
+Here is an example for the manifest specification:
 ```json
 {
     "ManifestVersion": 2,
@@ -55,12 +61,6 @@ An example `manifest.json` V2 file looks like this:
 }
 ```
 
-Remember that this is an example. You **MUST** edit this file to match your own mod.
+All fields are case sensitive and must match exactly. Incorrect/missing fields may break the manager on import.
 
-### Where does it go?
-You'd simply replace your regular `manifest.json` with this new one. The file name and location within the zip are identical.
-
-If you're still confused, feel free to contact me in the Thunderstore modding discord server @Ebkr#3660.
-
-### Note
-This is to provide a managed installation for the mod via r2modman. It is not a convenient solution for testing your own mods. For testing your own mods, I'd recommend producing a symlink from the plugins folder to your output DLL.
+Information within this example must be changed to match.
