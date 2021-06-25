@@ -16,6 +16,8 @@ There are several ways that the manager can use to work out the necessary inform
 
 Please ensure that the author name is correct in all cases as these are used to resolve your import to any potential future TS uploads. If a release version is higher than the imported version, then all users will be prompted that an update is available.
 
+Regarding how the manager installs the mods, please see: https://github.com/ebkr/r2modmanPlus/wiki/Structuring-your-Thunderstore-package
+
 ### File names
 The easiest option is to distribute your DLL or zip using a specific naming convention. This is either: `Author-ModName-Version`, `ModName-Version`, or `ModName`. All of these can be replace hyphens with underscores if preferred: `Author_ModName_Version`, `ModName_Version`, or `ModName`.
 
@@ -64,3 +66,10 @@ Here is an example for the manifest specification:
 All fields are case sensitive and must match exactly. Incorrect/missing fields may break the manager on import.
 
 Information within this example must be changed to match.
+
+## During development
+Importing is a great option to test how the manager installs your mod. Unofrtunately it can be quite tedious to reimport each time.
+Fortunately there's a much better solution.
+
+You can import your mod once as you would if you were distributing a build. Once that's complete, you can go to `Settings -> Browse profile folder` and locate your mod (usually `/BepInEx/plugins/<Author-ModName>/`).
+Simply replace any assets and DLLs within this folder with a symlink to your build output targets.
