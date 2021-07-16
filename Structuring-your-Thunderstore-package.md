@@ -47,6 +47,8 @@ The supported folder overrides are:
 - config
 - SlimVML
   - Specifically for Valheim mods using SlimVML rather than BepInEx.
+- Sideloader
+  - Intended for H3VR.
 
 An example can be seen below:
 
@@ -75,3 +77,5 @@ BepInEx/
     <Author-ModName>/
       patcher.dll
 ```
+
+**Note:** Only the matching folder closest to the top is considered. `/folder/patchers/plugins` will place the appropriate files under `/BepInEx/patchers/<Author-ModName>/plugins`
