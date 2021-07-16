@@ -4,10 +4,10 @@ Please run through these steps in order.
 Ensure you are trying to start modded by clicking "Start modded" within r2modman.
 Launching the game through Steam should by default provide an unmodded experience.
 
-## Incorrect Risk of Rain 2 location in the manager
+## Incorrect game directory in the manager
 1. On Steam, right click the game and go to `Manage -> Browse local files`
 2. Take note of the path.
-3. In r2modman, select a profile and go to `Settings -> Change Risk of Rain 2 directory`.
+3. In r2modman, select a profile and go to `Settings -> Change <game> directory`.
 4. Ensure these directories match. _**You won't see any files because it's a folder selection dialog. As long as it's the same path as the one in Steam, this is fine.**_
 5. If these already match, continue to the next section, otherwsie try starting modded through the manager.
 
