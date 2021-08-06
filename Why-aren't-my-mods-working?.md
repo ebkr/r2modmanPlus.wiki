@@ -4,12 +4,25 @@ Please run through these steps in order.
 Ensure you are trying to start modded by clicking "Start modded" within r2modman.
 Launching the game through Steam should by default provide an unmodded experience.
 
+## The game doesn't launch _at all_
+If the game runs through Steam, this means that your Steam directory is probably incorrect in the manager settings.
+
+The default Steam location is `C:/Program Files (x86)/Steam`
+
+_Note:_ this folder contains the Steam executable and **not** the game executable.
+
+If the game is not running through Steam, please set the game directory correctly.
+
 ## Incorrect game directory in the manager
+### Games via Steam
 1. On Steam, right click the game and go to `Manage -> Browse local files`
 2. Take note of the path.
 3. In r2modman, select a profile and go to `Settings -> Change <game> directory`.
 4. Ensure these directories match. _**You won't see any files because it's a folder selection dialog. As long as it's the same path as the one in Steam, this is fine.**_
 5. If these already match, continue to the next section, otherwsie try starting modded through the manager.
+
+### Non-Steam games
+Set this to your game executable. You'll need to see how to find where your game is installed depending on how you installed it (EGS, GOG, Oculus, other).
 
 ## Corrupted BepInEx installation
 1. Settings -> Toggle download cache (disable it)
