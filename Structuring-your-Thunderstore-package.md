@@ -3,79 +3,111 @@
  - An icon.png
  - A manifest.json
 
-# I only have one DLL file alongside the required files (and it can go in plugins)
-You can structure your package however you'd like, have fun!
+By default all folders are ignored. **Override folders** are however a way of circumventing this issue and placing files in specific folders.
 
-# I have multiple files alongside the required files
+Should you need to load resources from a specific folder, please do this relative to your DLL using [GetExecutingAssembly](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly.getexecutingassembly?view=net-5.0).
 
-## I don't need to keep any folder structure (all my files can go in plugins and there are no sub-folders)
-If you don't require any specific structure then you can define the structure however you'd like.
+## Override folders
 
-The default behaviour of r2modman is to unpack every file (no directories) to the root of the mod's plugin folder.
-
-As an example:
-
-**_MyPackage.zip_**
-```
-icon.png
-readme.md
-manifest.json
-files/
-  plugin.dll
-  textures/
-    texture.png
-```
-will extract to the following:
-```
-BepInEx/
-  plugins/
-    <Author-ModName>/
-      plugin.dll
-      texture.png
-```
-
-## I need to keep a folder structure when things are placed
-In order to keep the structure of your package when installing mods you'll need to follow the BepInEx folder convention. _You do not however need a folder called BepInEx_.
-
-If you have a folder in your package that is called `plugins` then the contents of the `plugins` folder will resolve to: `/BepInEx/plugins/<Author-ModName>/` directly.
-
-The supported folder overrides are:
+### BepInEx
 - plugins
+- monomod (`.mm.dll` will implicitly install to a subdirectory within this folder)
 - patchers
 - core
-- monomod
 - config
-- SlimVML
-  - Specifically for Valheim mods using SlimVML rather than BepInEx.
-- Sideloader
-  - Intended for H3VR.
+- Sideloader (_H3VR only. Not for Outward._)
+- SlimVML (_Designed for use with Valheim._)
 
-An example can be seen below:
+### MelonLoader
+- Mods (`.dll`)
+- Plugins (`.plugin.dll`)
+- MelonLoader
+  - Managed (`.managed.dll`)
+  - Libs (`.lib.dll`)
+- UserData
+  - CustomItems (`.melon`)
+  - CustomMaps (`.bcm`, `.cma`)
+  - PlayerModels (`.body`)
+  - CustomLoadScreens (`.load`)
+  - Music (`.wav`)
+  - Food (`.food`)
+  - Scoreworks (`.sw`)
+  - CustomSkins (`.png`)
+  - Grenades (`.grenade`)
 
-**_MyPackage.zip_**
+## Understanding BepInEx Packaging
+Every folder aside from `/config` has an unconditional subdirectory following the format of `Author-ModName`. This is to prevent file conflicts.
+
+The default location for files that aren't in overriden directories is `/BepInEx/plugins`. The only exception is for files ending with `.mm.dll` which implies a `/BepInEx/monomod` folder installation.
+
+An example zip structure:
 ```
-icon.png
-readme.md
-manifest.json
-files/
-  plugins/
-    plugin.dll
-    textures/
-      texture.png
-  patchers/
-    patcher.dll
+# mod.zip
+  - <required files>
+  - patchers
+    - my_patcher.dll
+  - random_folder
+    - test.dll
+    - other_random_folder
+      - other_test.dll
+  - plugins
+    - monomod
+      - example_pm.dll
+  - monomod
+    - my_monomod.dll
 ```
-will extract to the following:
+will resolve to the following installation:
 ```
-BepInEx/
-  plugins/
-    <Author-ModName>/
-      plugin.dll
-      textures/
-        texture.png
-  patchers/
-    <Author-ModName>/
-      patcher.dll
+# <profile>/BepInEx/
+  - patchers
+    - <Author-ModName>
+      - my_patcher.dll
+  - plugins
+    - <Author-ModName>
+      - <required files>
+      - test.dll
+      - other_test.dll
+      - monomod
+        - example_pm.dll
+  - monomod
+    - <Author-ModName>
+      - my_monomod.dll
 ```
 
-**Note:** Only the matching folder closest to the top is considered. `/folder/patchers/plugins` will place the appropriate files under `/BepInEx/patchers/<Author-ModName>/plugins`
+## Understanding MelonLoader Packaging
+MelonLoader packaging is almost identical to BepInEx, however there's no `<Author-ModName>` folder.
+
+Unlike BepInEx (besides `.mm.dll`), MelonLoader has some pre-configured file extensions that are automatically placed in their relevant directories.
+
+Additionally, unlike with BepInEx supported games, the Thunderstore required files are not installed to the profile folder.
+
+Example:
+```
+# mod.zip
+  - <required files>
+  - my_map.bcm
+  - Items
+    - a_custom_item.melon
+  - CustomItems
+    - my_item.item
+    - another_custom_item.melon
+  - UserData
+    - CustomItems
+      - a_third_custom_item.melon
+    - Some Random Folder
+      - unknown_file_type.xyz
+```
+will resolve to the following installation:
+```
+# <profile>/
+  - UserData
+    - CustomItems
+      - a_custom_item.melon
+      - my_item.item
+      - another_custom_item.melon
+      - a_third_custom_item.melon
+    - CustomMaps
+      - my_map.bcm
+    - Some Random Folder
+      - unknown_file_type.xyz
+```
