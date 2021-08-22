@@ -1,3 +1,6 @@
+# As of 3.1.19
+An unknown issue is currently causing a white screen for a very small minority of users. If the below steps don't resolve the issue, please grab the latest `r2modman-3.1.19.exe` (not the setup exe) from the GitHub releases page.
+
 # Xbox Game Bar
 You'll need to disable an Xbox Game Bar widgets as these are now to cause a white screen.
 
