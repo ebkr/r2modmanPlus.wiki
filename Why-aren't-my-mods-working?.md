@@ -39,4 +39,4 @@ some windows users don't have full access to execute in some folders. if you run
 1. right click mod manager exe and run as administrator
 
 ## Anything else?
-Ask in the #tech-support channel in the [Thunderstore modding discord](https://discord.gg/5MbXZvd).
+Ask in the #tech-support channel in the [Thunderstore modding discord](https://discord.gg/UWpWhjZken).
