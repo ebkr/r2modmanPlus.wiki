@@ -17,6 +17,7 @@ Should you need to load resources from a specific folder, please do this relativ
 - config
 - Sideloader (_H3VR only. Not for Outward._)
 - SlimVML (_Designed for use with Valheim._)
+- Maps (_Currently only for Timberborn._)
 
 ### MelonLoader
 - Mods (`.dll`)
