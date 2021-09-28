@@ -19,7 +19,7 @@ Please ensure that the author name is correct in all cases as these are used to 
 Regarding how the manager installs the mods, please see: https://github.com/ebkr/r2modmanPlus/wiki/Structuring-your-Thunderstore-package
 
 ### File names
-The easiest option is to distribute your DLL or zip using a specific naming convention. This is either: `Author-ModName-Version`, `ModName-Version`, or `ModName`. All of these can be replace hyphens with underscores if preferred: `Author_ModName_Version`, `ModName_Version`, or `ModName`.
+The easiest option is to distribute your DLL or zip using a specific naming convention. This is either: `Author-ModName-Version`, `ModName-Version`, or `ModName`. The hyphens can be replaced with underscores if preferred: `Author_ModName_Version`, `ModName_Version`, or `ModName`.
 
 This is great for a quick solution to get your mod imported, however lacks information such as dependencies, descriptions, and an icon.
 
