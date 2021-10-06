@@ -42,4 +42,4 @@ some windows users don't have full access to execute in some folders. if you run
 Try restarting your PC. It's been reported to have solved the issue on numerous occasions, so it can't hurt to give it a go.
 
 ## Anything else?
-Ask in the #support channel in the [Thunderstore Discord](https://discord.gg/UWpWhjZken).
+Ask in the [r2modman Discord Server](https://discord.gg/jE2zWHY).
