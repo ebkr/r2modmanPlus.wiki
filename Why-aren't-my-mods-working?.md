@@ -38,5 +38,8 @@ Set this to your game executable. You'll need to see how to find where your game
 some windows users don't have full access to execute in some folders. if you run as administrator it usually resolves the issue.
 1. right click mod manager exe and run as administrator
 
+## Finally
+Try restarting your PC. It's been reported to have solved the issue on numerous occasions, so it can't hurt to give it a go.
+
 ## Anything else?
 Ask in the #support channel in the [Thunderstore Discord](https://discord.gg/UWpWhjZken).
