@@ -13,7 +13,7 @@ _Note:_ this folder contains the Steam executable and **not** the game executabl
 
 If the game is not running through Steam, please set the game directory correctly.
 
-## Incorrect game directory in the manager
+## The game starts but no mods are loading
 ### Games via Steam
 1. On Steam, right click the game and go to `Manage -> Browse local files`
 2. Take note of the path.
