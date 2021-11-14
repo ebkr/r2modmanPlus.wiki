@@ -18,6 +18,10 @@ Should you need to load resources from a specific folder, please do this relativ
 - Sideloader (_H3VR only. Not for Outward._)
 - SlimVML (_Designed for use with Valheim._)
 - Maps (_Currently only for Timberborn._)
+- Assets (GTFO)
+  - Note that this has install behaviour similar to MelonLoader. 
+  - Files are tracked and are not placed under a subdirectory.
+- GameData (GTFO)
 
 ### MelonLoader
 - Mods (`.dll`)
