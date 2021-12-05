@@ -5,7 +5,9 @@
 
 By default all folders are ignored. **Override folders** are however a way of circumventing this issue and placing files in specific folders.
 
-Should you need to load resources from a specific folder, please do this relative to your DLL using [GetExecutingAssembly](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly.getexecutingassembly?view=net-5.0).
+Should you need to load resources from a specific folder, ~~please do this relative to your DLL using [GetExecutingAssembly](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly.getexecutingassembly?view=net-5.0).~~
+
+The newer, reliable, and easier method for doing this is by using `Path.Combine(Path.GetDirectoryName(Plugin.Info.Location), "MySubDirectory", "MyImage.png")`.
 
 ## Override folders
 
