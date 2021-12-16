@@ -36,6 +36,7 @@ Set this to your game executable. You'll need to see how to find where your game
 
 ## Run as admin
 Running the manager as an administrator may be required if a folder isn't writable with the ordinary permissions.
+
 Assuming this fixes the issue, a better alternative would be to move your game directory to somewhere that doesn't require the manager to be ran as an administrator.
 
 ## Finally
