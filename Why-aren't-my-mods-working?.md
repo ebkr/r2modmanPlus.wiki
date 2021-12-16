@@ -35,8 +35,8 @@ Set this to your game executable. You'll need to see how to find where your game
 8. Toggle the download cache (enable it)
 
 ## Run as admin
-some windows users don't have full access to execute in some folders. if you run as administrator it usually resolves the issue.
-1. right click mod manager exe and run as administrator
+Running the manager as an administrator may be required if a folder isn't writable with the ordinary permissions.
+Assuming this fixes the issue, a better alternative would be to move your game directory to somewhere that doesn't require the manager to be ran as an administrator.
 
 ## Finally
 Try restarting your PC. It's been reported to have solved the issue on numerous occasions, so it can't hurt to give it a go.
