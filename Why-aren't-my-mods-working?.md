@@ -13,11 +13,18 @@ _Note:_ this folder contains the Steam executable and **not** the game executabl
 
 If the game is not running through Steam, please set the game directory correctly.
 
+If your anti-virus is preventing the launch, then set an exception for r2modman.exe.
+
+## Black screen on launch
+1. Select the Profile producing this problem.
+2. Click on `Settings -> Debugging -> Run preloader fix`
+3. Wait until Steam has finished validation and you're done.
+
 ## The game starts but no mods are loading
 ### Games via Steam
 1. On Steam, right click the game and go to `Manage -> Browse local files`
 2. Take note of the path.
-3. In r2modman, select a profile and go to `Settings -> Change <game> directory`.
+3. In r2modman, select a profile and go to `Settings -> Locations -> Change <game> directory`.
 4. Ensure these directories match. _**You won't see any files because it's a folder selection dialog. As long as it's the same path as the one in Steam, this is fine.**_
 5. If these already match, continue to the next section, otherwsie try starting modded through the manager.
 
