@@ -28,6 +28,12 @@ If your anti-virus is preventing the launch, then set an exception for r2modman.
 4. Ensure these directories match. _**You won't see any files because it's a folder selection dialog. As long as it's the same path as the one in Steam, this is fine.**_
 5. If these already match, continue to the next section, otherwsie try starting modded through the manager.
 
+#### Checking launch arguments
+You may have overridden the launch arguments for the game at some point. 
+Ensure to check that the launch argument box is empty by doing the following:
+1. Right click on the game on Steam and go to `Properties`
+2. At the bottom there's a box where you can type text. Ensure this is empty.
+
 ### Non-Steam games
 Set this to your game executable. You'll need to see how to find where your game is installed depending on how you installed it (EGS, GOG, Oculus, other).
 
