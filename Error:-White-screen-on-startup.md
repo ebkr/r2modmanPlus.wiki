@@ -1,0 +1,1 @@
+This page has been moved to https://github.com/ebkr/r2modmanPlus/wiki/Error:-White-or-blank-game-select-screen-on-startup
