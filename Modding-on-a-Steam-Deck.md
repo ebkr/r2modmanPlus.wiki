@@ -1,7 +1,7 @@
 This method has been confirmed to work on Risk of Rain 2, ROUNDS, and Enter the Gungeon, and should work for all unity games. For this tutorial Enter the Gungeon will be used to show the steps, but the steps will be more or less the same for any other unity game.
 
 # First Steps
-**The Steam Deck will need to be in Desktop Mode **
+**The Steam Deck will need to be in Desktop Mode**
 
 First, you will need to download r2modman, either from the Thunderstore or the [AppImage release from github](https://github.com/ebkr/r2modmanPlus/releases/download/v3.1.34/r2modman-3.1.34.AppImage)
 Launch it and find the game you are trying to mod. 
