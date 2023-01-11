@@ -1,6 +1,6 @@
 This method has been confirmed to work on Risk of Rain 2, ROUNDS, and Enter the Gungeon, and should work for all unity games. For this tutorial Enter the Gungeon will be used to show the steps, but the steps will be more or less the same for any other unity game.
 
-# First Steps
+# Doinh it Manually
 **The Steam Deck will need to be in Desktop Mode**
 
 First, you will need to download r2modman, either from the Thunderstore or the [AppImage release from github](https://github.com/ebkr/r2modmanPlus/releases/download/v3.1.34/r2modman-3.1.34.AppImage)
@@ -24,6 +24,10 @@ Go to the File Manager tab that was opened earlier to the mod profile, and copy 
 Go back to Steam and reopen the Game Properties window, and select the general tab. In the Launch Options text box, type or paste **_WINEDLLOVERRIDES="winhttp.dll=n,b" %command%_**
 ![](https://cdn.discordapp.com/attachments/925645158157017141/1060986823238762576/launch.PNG)
 If all steps have been done correctly, you should now be able to launch the game through Steam in Desktop Mode or Game Mode and have your mods load too.
-### Final Notes
+
+# Using WineTricks/ProtonTricks
+If anyone knows how to do it this way please edit it in here
+
+# Final Notes
 
 There are a few notable limitations of this method, mainly that r2modman does not work in Game Mode, meaning that any time a mod need to be updated, you will have to switch back to desktop mode, relaunch r2modman, download whatever updates, then copy the plugins folder from the profile into the game directory.
