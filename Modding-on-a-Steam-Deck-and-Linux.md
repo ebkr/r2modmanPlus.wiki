@@ -1,6 +1,77 @@
+# Problems with modding on Linux
+
+As of January 2023, there's a known bug which causes the manager to treat games relying on proton as native Linux games. This leads to the manager giving invalid usage instructions and a failure in launching the game with mods enabled.
+
+A workaround is being tracked in [#950](https://github.com/ebkr/r2modmanPlus/issues/950) and a fix in [#952](https://github.com/ebkr/r2modmanPlus/issues/952), however for now a workaround is required for these games.
+
+**If the game you're modding does not have a native linux build or you're not using it, you might be facing this issue**
+
+## Option 1: Fixing the game config
+
+The manager relies on a game specific Steam configuration file to determine whether a game is launched through proton or run natively, and defaults to assuming a native launch. Given that the problem at hand is the failure for the manager to correctly determine a proton launch is needed, all that has to be done to fix the manager is to adjust the configuration in a way which the manager is able to understand.
+
+This method should work as a one-time fix (for each game) and allow you to fully utilize the manager without manual steps later on.
+
+You can make this configuration change yourself by following these steps:
+
+### Step 1: Determine the Steam App ID of the game you faced this issue with
+
+The configuration file we need to edit uses the App ID in the file name, and as such we'll need to find out what that is. You can do so e.g. by searching for the game in [SteamDB](https://steamdb.info/), **just make sure to pick the base game installation and not a DLC/something extra!**
+
+The App ID is easily found on the game's page:
+![image](https://user-images.githubusercontent.com/8225825/213844385-d6a35622-5bdd-41b9-8f63-f29a8bc14872.png)
+
+### Step 2: Locate the configuration file
+
+By default the configuration file should be found at `~/.steam/steam/steamapps/appmanifest_{STEAM_APP_ID}.acf`, just substitute `~` with your user home directory and `{STEAM_APP_ID}` with the App ID from Step 1.
+
+For example, Risk of Rain 2's config file is generally found at `~/.steam/steam/steamapps/appmanifest_632360.acf`, but **this might differ if you have changed your Steam settings**
+
+### Step 3: Edit the configuration
+
+If you open the configuration file with a text editor, you should find a nested structure inside it along with a section called `"UserConfig"`:
+
+```vcf
+"AppState"
+{
+    "appid"        "632360" // This should be the App ID from Step 1
+    // ... edited out ...
+    "UserConfig"
+    {
+        "language"        "english"
+    }
+    // ... edited out ...
+}
+```
+_(the config file has more content which has been omitted in these examples)_
+
+**Change the "UserConfig" section to include the following content**
+
+```
+"AppState"
+{
+    // ... edited out ...
+    "UserConfig"
+    {
+        "language"        "english"
+        "platform_override_dest"        "linux"
+        "platform_override_source"        "windows"
+    }
+    // ... edited out ...
+}
+```
+_Note: you don't need to change the "language" line if it's something different_
+
+Make sure to not include any odd syntax errors (such as line changes, commas, or extra braces) and save the file.
+
+### Step 4: Restart the manager
+
+Once the game's config file has changed, the manager will need to be restarted to trigger a re-check of it. If everything was done correctly (and the problem you were having was caused by this issue in the first place), the launch modded option should now work properly!
+
+## Option 2: Partially manual mod installs
+
 This method has been confirmed to work on Risk of Rain 2, ROUNDS, and Enter the Gungeon, and should work for all unity games. For this tutorial Enter the Gungeon will be used to show the steps, but the steps will be more or less the same for any other unity game.
 
-# Doing it Manually
 **The Steam Deck will need to be in Desktop Mode**
 
 First, you will need to download r2modman, either from the Thunderstore or the [AppImage release from github](https://github.com/ebkr/r2modmanPlus/releases/download/v3.1.34/r2modman-3.1.34.AppImage)
@@ -25,9 +96,9 @@ Go back to Steam and reopen the Game Properties window, and select the general t
 ![](https://cdn.discordapp.com/attachments/925645158157017141/1060986823238762576/launch.PNG)
 If all steps have been done correctly, you should now be able to launch the game through Steam in Desktop Mode or Game Mode and have your mods load too.
 
-# Using WineTricks/ProtonTricks
+### Using WineTricks/ProtonTricks
 If anyone knows how to do it this way please edit it in here
 
-# Final Notes
+### Final Notes
 
 There are a few notable limitations of this method, mainly that r2modman does not work in Game Mode, meaning that any time a mod need to be updated, you will have to switch back to desktop mode, relaunch r2modman, download whatever updates, then copy the plugins folder from the profile into the game directory.
