@@ -20,6 +20,7 @@ The newer, reliable, and easier method for doing this is by using `Path.Combine(
 - Sideloader (_H3VR only. Not for Outward._)
 - SlimVML (_Designed for use with Valheim._)
 - Maps (_Currently only for Timberborn._)
+- UMM Mods (_Ultrakill only_)
 - Assets (GTFO)
   - Note that this has install behaviour similar to MelonLoader. 
   - Files are tracked and are not placed under a subdirectory.
