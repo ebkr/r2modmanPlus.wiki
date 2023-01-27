@@ -68,7 +68,7 @@ Make sure to not include any odd syntax errors (such as line changes, commas, or
 
 Once the game's config file has changed, the manager will need to be restarted to trigger a re-check of it. If everything was done correctly (and the problem you were having was caused by this issue in the first place), the launch modded option should now work properly!
 
-## Option 2: Partially manual mod installs
+## Option 2: Partially manual mod installs (recommended for steam deck) 
 
 This method has been confirmed to work on Risk of Rain 2, ROUNDS, and Enter the Gungeon, and should work for all unity games. For this tutorial Enter the Gungeon will be used to show the steps, but the steps will be more or less the same for any other unity game.
 
