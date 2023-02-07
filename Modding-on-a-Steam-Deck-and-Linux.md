@@ -6,7 +6,13 @@ A workaround is being tracked in [#950](https://github.com/ebkr/r2modmanPlus/iss
 
 **If the game you're modding does not have a native linux build or you're not using it, you might be facing this issue**
 
-## Option 1: Fixing the game config
+## Option 1: Force proton usage
+
+The workaround in [#950](https://github.com/ebkr/r2modmanPlus/issues/950) implemented a way to easily force the manager to treat a game as a proton game, which is enough to fix most issues for proton games on linux.
+
+To use this workaround, simply create an empty `.forceproton` file at the root of the game install directory.
+
+## Option 2: Fixing the game config
 
 The manager relies on a game specific Steam configuration file to determine whether a game is launched through proton or run natively, and defaults to assuming a native launch. Given that the problem at hand is the failure for the manager to correctly determine a proton launch is needed, all that has to be done to fix the manager is to adjust the configuration in a way which the manager is able to understand.
 
@@ -68,7 +74,7 @@ Make sure to not include any odd syntax errors (such as line changes, commas, or
 
 Once the game's config file has changed, the manager will need to be restarted to trigger a re-check of it. If everything was done correctly (and the problem you were having was caused by this issue in the first place), the launch modded option should now work properly!
 
-## Option 2: Partially manual mod installs (recommended for steam deck) 
+## Option 3: Partially manual mod installs (recommended for steam deck) 
 
 This method has been confirmed to work on Risk of Rain 2, ROUNDS, and Enter the Gungeon, and should work for all unity games. For this tutorial Enter the Gungeon will be used to show the steps, but the steps will be more or less the same for any other unity game.
 
