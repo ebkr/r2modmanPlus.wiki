@@ -26,7 +26,7 @@ If your anti-virus is preventing the launch, then set an exception for r2modman.
 2. Take note of the path.
 3. In r2modman, select a profile and go to `Settings -> Locations -> Change <game> directory`.
 4. Ensure these directories match. _**You won't see any files because it's a folder selection dialog. As long as it's the same path as the one in Steam, this is fine.**_
-5. If these already match, continue to the next section, otherwsie try starting modded through the manager.
+5. If these already match, continue to the next section, otherwise try starting modded through the manager.
 
 #### Checking launch arguments
 You may have overridden the launch arguments for the game at some point. 
