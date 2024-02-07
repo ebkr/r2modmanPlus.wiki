@@ -58,6 +58,6 @@ Try restarting your PC. It's been reported to have solved the issue on numerous 
 ## Anything else?
 If you are using r2modman, ask for help in the [r2modman Discord Server](https://discord.gg/jE2zWHY).
 
-If you are using Thunderstorm Mod Manager, ask for help in the [Thunderstore Discord Server](https://discord.gg/gRc6NSzYv9).
+If you are using Thunderstore Mod Manager, ask for help in the [Thunderstore Discord Server](https://discord.gg/gRc6NSzYv9).
 
 Please use the correct Discord server. Do not use both.
