@@ -119,3 +119,7 @@ will resolve to the following installation:
     - Some Random Folder
       - unknown_file_type.xyz
 ```
+
+# Understanding shimloader packaging
+
+Palworld is the first game to use shimloader, you can find docs on packaging [here](https://pwmodding.wiki/docs/mod-publishing/packaging-your-mod)
