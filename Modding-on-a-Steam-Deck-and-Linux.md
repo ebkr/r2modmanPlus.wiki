@@ -1,5 +1,7 @@
 # Problems with modding on Linux
 
+If the manager fails to start, try launching it with the `--no-sandbox` option.
+
 As of January 2023, there's a known bug which causes the manager to treat games relying on proton as native Linux games. This leads to the manager giving invalid usage instructions and a failure in launching the game with mods enabled.
 
 A workaround is being tracked in [#950](https://github.com/ebkr/r2modmanPlus/issues/950) and a fix in [#952](https://github.com/ebkr/r2modmanPlus/issues/952), however for now a workaround is required for these games.
