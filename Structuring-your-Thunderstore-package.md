@@ -120,6 +120,8 @@ will resolve to the following installation:
       - unknown_file_type.xyz
 ```
 
-# Understanding shimloader packaging
+# Understanding packaging for other mod loaders
 
-Palworld is the first game to use shimloader, you can find docs on packaging [here](https://pwmodding.wiki/docs/mod-publishing/packaging-your-mod)
+* [GDWeave](https://github.com/NotNite/GDWeave/blob/main/MODS.md) (e.g. _WEBFISHING_}
+* [ReturnOfModding](https://github.com/xiaoxiao921/ReturnOfModdingBase?tab=readme-ov-file#creating-mods) (e.g. _Hades II_ and _Risk of Rain Returns_)
+* [Shimloader](https://pwmodding.wiki/docs/mod-publishing/packaging-your-mod) (e.g. _Palworld_ and _Panicore_)
