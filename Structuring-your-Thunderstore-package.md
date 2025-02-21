@@ -1,52 +1,32 @@
-**Note:** The required files in a Thunderstore package are: 
- - A README.md
- - An icon.png
- - A manifest.json
+**Note:** The _required files_ in a Thunderstore package are: 
+- A README.md
+- An icon.png
+- A manifest.json
 
-By default all folders are ignored. **Override folders** are however a way of circumventing this issue and placing files in specific folders.
+Should you need to load resources from a specific folder, use `Path.Combine(Path.GetDirectoryName(Plugin.Info.Location), "MySubDirectory", "MyImage.png")`.
 
-Should you need to load resources from a specific folder, ~~please do this relative to your DLL using [GetExecutingAssembly](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.assembly.getexecutingassembly?view=net-5.0).~~
 
-The newer, reliable, and easier method for doing this is by using `Path.Combine(Path.GetDirectoryName(Plugin.Info.Location), "MySubDirectory", "MyImage.png")`.
+## BepInEx
 
-## Override folders
+By default all folders are ignored and the files in them are installed under `/BepInEx/plugins`. Files ending with `.mm.dll` are installed under `/BepInEx/monomod` instead.
+ 
+The following **override folders** are a way of circumventing this and installing files in specific folders:
 
-### BepInEx
+- config
+- core
+- patchers
 - plugins
 - monomod (`.mm.dll` will implicitly install to a subdirectory within this folder)
-- patchers
-- core
-- config
 - Sideloader (_H3VR only. Not for Outward._)
 - SlimVML (_Designed for use with Valheim._)
-- Maps (_Currently only for Timberborn._)
+- Maps (_Timberborn only_)
 - UMM Mods (_Ultrakill only_)
-- Assets (GTFO)
+- Assets (_GTFO only_)
   - Note that this has install behaviour similar to MelonLoader. 
   - Files are tracked and are not placed under a subdirectory.
-- GameData (GTFO)
+- GameData (_GTFO only_)
 
-### MelonLoader
-- Mods (`.dll`)
-- Plugins (`.plugin.dll`)
-- MelonLoader
-  - Managed (`.managed.dll`)
-  - Libs (`.lib.dll`)
-- UserData
-  - CustomItems (`.melon`)
-  - CustomMaps (`.bcm`, `.cma`)
-  - PlayerModels (`.body`)
-  - CustomLoadScreens (`.load`)
-  - Music (`.wav`)
-  - Food (`.food`)
-  - Scoreworks (`.sw`)
-  - CustomSkins (`.png`)
-  - Grenades (`.grenade`)
-
-## Understanding BepInEx Packaging
-Every folder aside from `/config` has an unconditional subdirectory following the format of `Author-ModName`. This is to prevent file conflicts.
-
-The default location for files that aren't in overriden directories is `/BepInEx/plugins`. The only exception is for files ending with `.mm.dll` which implies a `/BepInEx/monomod` folder installation.
+Every folder aside from `/config` are installed under a subfolder following the format of `Author-ModName`. This is to prevent file conflicts.
 
 An example zip structure:
 ```
@@ -82,45 +62,67 @@ will resolve to the following installation:
       - my_monomod.dll
 ```
 
-## Understanding MelonLoader Packaging
-MelonLoader packaging is almost identical to BepInEx, however there's no `<Author-ModName>` folder.
 
-Unlike BepInEx (besides `.mm.dll`), MelonLoader has some pre-configured file extensions that are automatically placed in their relevant directories.
+## MelonLoader (legacy support)
 
-Additionally, unlike with BepInEx supported games, the Thunderstore required files are not installed to the profile folder.
+> [!IMPORTANT]
+> This section applies only to the following games: Backpack Hero, BONELAB, BONEWORKS, HardBullet, Patch Quest, and RUMBLE. For other MelonLoader games, see the [next section](#MelonLoader).
+
+Each of these games have custom installation rules tailored to their needs. Generally speaking pre-configured file extensions determine where the files are installed. Check the game specific configurations for more details:
+
+- [Backpack Hero](https://github.com/ebkr/r2modmanPlus/blob/master/src/r2mm/installing/default_installation_rules/game_rules/InstallRules_MelonLoader.ts)
+- [BONELAB](https://github.com/ebkr/r2modmanPlus/blob/master/src/r2mm/installing/default_installation_rules/game_rules/InstallRules_BONELAB.ts)
+- [BONEWORKS](https://github.com/ebkr/r2modmanPlus/blob/master/src/r2mm/installing/default_installation_rules/game_rules/InstallRules_BONEWORKS.ts)
+- [Hard Bullet](https://github.com/ebkr/r2modmanPlus/blob/master/src/r2mm/installing/default_installation_rules/game_rules/InstallRules_MelonLoader.ts)
+  - [Custom rule for .npc files](https://github.com/ebkr/r2modmanPlus/blob/master/src/r2mm/installing/default_installation_rules/InstallationRuleApplicator.ts#L59-L65)
+- [Patch Quest](https://github.com/ebkr/r2modmanPlus/blob/master/src/r2mm/installing/default_installation_rules/game_rules/InstallRules_MelonLoader.ts)
+- [RUMBLE](https://github.com/ebkr/r2modmanPlus/blob/master/src/r2mm/installing/default_installation_rules/game_rules/InstallRules_MelonLoader.ts)
+
+
+Mod-specific subfolders aren't used: mods containing identical file names cause conflicts.
+
+
+## MelonLoader
+
+> [!IMPORTANT]
+> MelonLoader v0.7.0 or higher is required.
+
+Everything under `UserData` will be installed under `UserData/<Author-ModName>/`. Everything else will be installed under `Mods/<Author-ModName>/`. Plugins and user libs need to be placed in respective subfolders to be loaded properly by MelonLoader. Regular dlls can be placed under `Mods` or the root of the zip file.
 
 Example:
 ```
 # mod.zip
   - <required files>
-  - my_map.bcm
-  - Items
-    - a_custom_item.melon
-  - CustomItems
-    - my_item.item
-    - another_custom_item.melon
+  - Mods
+    - my_first_mod.dll
+  - Plugins
+    - my_plugin.dll
+  - UserLibs
+    - helper_lib.dll
   - UserData
-    - CustomItems
-      - a_third_custom_item.melon
-    - Some Random Folder
-      - unknown_file_type.xyz
+    - <custom folders and files>
+  - my_second_mod.dll
 ```
 will resolve to the following installation:
 ```
 # <profile>/
+  - Mods
+    - <Author-ModName>
+      - Mods
+        - my_first_mod.dll
+      - Plugins
+        - my_plugin.dll
+      - UserLibs
+        - helper_lib.dll
+      - my_second_mod.dll
+      - <required files>   
   - UserData
-    - CustomItems
-      - a_custom_item.melon
-      - my_item.item
-      - another_custom_item.melon
-      - a_third_custom_item.melon
-    - CustomMaps
-      - my_map.bcm
-    - Some Random Folder
-      - unknown_file_type.xyz
+    - <Author-ModName>
+      - <custom folders and files>
 ```
 
-# Understanding packaging for other mod loaders
+
+## Other mod loaders
 
 * [GDWeave](https://github.com/NotNite/GDWeave/blob/main/MODS.md) (e.g. _WEBFISHING_)
 * [ReturnOfModding](https://github.com/xiaoxiao921/ReturnOfModdingBase?tab=readme-ov-file#creating-mods) (e.g. _Hades II_ and _Risk of Rain Returns_)
