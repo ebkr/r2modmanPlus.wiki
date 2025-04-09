@@ -20,7 +20,6 @@ The following **override folders** are a way of circumventing this and installin
 - Sideloader (_H3VR only. Not for Outward._)
 - SlimVML (_Designed for use with Valheim._)
 - Maps (_Timberborn only_)
-- UMM Mods (_Ultrakill only_)
 - Assets (_GTFO only_)
   - Note that this has install behaviour similar to MelonLoader. 
   - Files are tracked and are not placed under a subdirectory.
