@@ -95,18 +95,21 @@ Once there, click the Browse Profile Folder option in the All tab.
  Your file manager should open to a screen like this
 ![](https://cdn.discordapp.com/attachments/925645158157017141/1060982443991117915/profle.PNG)
 
-Leave the file manager open and open your steam library, and navigate to the game you are modding. To the left of the Play button, there will be a Gear icon. Click the gear icon, scroll down to Properties, and click Compatibility. Check the Box labelled "Force the use of a specific Steam Play compatibility tool", then select Proton 7.0-5 from the drop down list. Steam will have to download the Windows version of the game. Once the download is finished, go to the Local Files tab in the game properties window and select Browse. This should open the game directory in a new file manager tab.Your File manager should look like this.
-![](https://cdn.discordapp.com/attachments/925645158157017141/1060985375931248740/mamager.PNG)
+Leave the file manager open and open your steam library, and navigate to the game you are modding. To the left of the Play button, there will be a Gear icon. Click the gear icon, scroll down to Properties, and click Compatibility. Check the Box labelled "Force the use of a specific Steam Play compatibility tool", then select Proton 7.0-5 from the drop down list. Steam will have to download the Windows version of the game. Once the download is finished, go to the Local Files tab in the game properties window and select Browse. This should open the game directory in a new file manager tab.
 
 Go to the File Manager tab that was opened earlier to the mod profile, and copy everything in the folder, then paste all of it in the game directory. Your game directory should now look like this ![](https://cdn.discordapp.com/attachments/925645158157017141/1060986016808308736/fahf.PNG)
 
-Go back to Steam and reopen the Game Properties window, and select the general tab. In the Launch Options text box, type or paste **_WINEDLLOVERRIDES="winhttp.dll=n,b" %command%_**
+Go back to Steam and reopen the Game Properties window, and select the general tab. In the Launch Options text box, type or paste **_WINEDLLOVERRIDES="winhttp.dll=n,b" %command%_** 
 ![](https://cdn.discordapp.com/attachments/925645158157017141/1060986823238762576/launch.PNG)
 If all steps have been done correctly, you should now be able to launch the game through Steam in Desktop Mode or Game Mode and have your mods load too.
 
 ### Using WineTricks/ProtonTricks
-If anyone knows how to do it this way please edit it in here
+First, install proton tricks via flatpak by opening "Konsole" in desktop mode, and running the following command:
+`flatpak run com.github.Matoking.protontricks`
 
+Afterwards: open protontricks, click your desired game, click **"Select the default wineprefix"**, than **"Run winecfg**, a new window will open. Than navigate to the **"Libraries"** tab, copy and paste **"winhttp"** into the box below "New override for library" and press add, than click "Apply" to confirm the changes. You can than close out all the windows and launch the game in desktop or game mode normally.
+
+_If you have previously added the launch option mentioned in the previous section, you can now safely remove it._ 
 ### Final Notes
 
 There are a few notable limitations of this method, mainly that r2modman does not work in Game Mode, meaning that any time a mod need to be updated, you will have to switch back to desktop mode, relaunch r2modman, download whatever updates, then copy the plugins folder from the profile into the game directory.
