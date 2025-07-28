@@ -1,5 +1,7 @@
 ### Page used to reference screenshots in the README
 
+_Screenshots are from version 3.2.2_
+
 <img width="1458" height="1099" alt="image" src="https://github.com/user-attachments/assets/acb25525-904f-451d-91fd-a3abfd12bfbe" />
 
 <img width="1462" height="1108" alt="image" src="https://github.com/user-attachments/assets/728ba9ae-4232-4401-af88-0285e4aa072b" />
